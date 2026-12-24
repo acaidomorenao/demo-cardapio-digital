@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Burger da Praça (DEMO) — Peça pelo WhatsApp</title>
 <meta name="description" content="Demonstração de site de pedidos para delivery: cardápio, carrinho e pedido organizado no WhatsApp. Loja fictícia.">
+<meta name="theme-color" content="#8e1414">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,13 +27,29 @@
   </div>
 </header>
 
+<section class="aviso-personalizavel" aria-label="Sobre esta demonstração">
+  <p class="aviso-titulo">✨ Isto é só um exemplo — o seu fica do seu jeito</p>
+  <p class="aviso-texto">
+    Esta loja é fictícia e a página é simples de propósito, só para mostrar o fluxo do pedido.
+    No site da sua loja, tudo é personalizado:
+  </p>
+  <ul class="aviso-chips">
+    <li>🎨 Sua logo e suas cores</li>
+    <li>🍽️ Seu cardápio e preços</li>
+    <li>➕ Seus adicionais</li>
+    <li>🏷️ Suas promoções</li>
+    <li>🕐 Seus horários</li>
+    <li>🛵 Sua taxa de entrega</li>
+  </ul>
+</section>
+
 <nav id="nav-categorias" class="nav-fixa" aria-label="Categorias do cardápio"></nav>
 
 <main id="cardapio"></main>
 
 <footer class="rodape">
   <p id="rodape-loja"></p>
-  <p class="rodape-demo">Página de demonstração. Cardápio, preços e loja são fictícios.</p>
+  <p class="rodape-demo">Página de demonstração: loja, cardápio e preços fictícios. No site real, logo, cores, cardápio, adicionais, promoções, horários e taxa de entrega são montados do jeito da sua loja.</p>
 </footer>
 
 <!-- Botão flutuante do carrinho -->
