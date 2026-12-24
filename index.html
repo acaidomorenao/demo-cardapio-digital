@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burger da Praça (DEMO) — Peça pelo WhatsApp</title>
+<meta name="description" content="Demonstração de site de pedidos para delivery: cardápio, carrinho e pedido organizado no WhatsApp. Loja fictícia.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="faixa-demo" role="note">
+  DEMO — loja fictícia para apresentação. Nenhum pedido real é feito aqui.
+</div>
+
+<header class="topo">
+  <div class="logo" aria-hidden="true">🍔</div>
+  <div class="topo-texto">
+    <h1><span id="loja-nome">Burger da Praça</span> <span class="selo-demo">DEMO</span></h1>
+    <p id="loja-slogan" class="slogan">Lanche caprichado, preço justo.</p>
+    <p class="meta">
+      <span id="status-loja" class="status">●</span>
+      <span id="loja-horario">Seg a sáb, 18h às 23h30</span>
+    </p>
+    <p id="loja-entrega" class="meta"></p>
+  </div>
+</header>
+
+<nav id="nav-categorias" class="nav-fixa" aria-label="Categorias do cardápio"></nav>
+
+<main id="cardapio"></main>
+
+<footer class="rodape">
+  <p id="rodape-loja"></p>
+  <p class="rodape-demo">Página de demonstração. Cardápio, preços e loja são fictícios.</p>
+</footer>
+
+<!-- Botão flutuante do carrinho -->
+<button id="btn-carrinho" class="btn-carrinho" hidden>
+  <span id="carrinho-qtd" class="carrinho-qtd">0</span>
+  <span>Ver carrinho</span>
+  <span id="carrinho-total">R$ 0,00</span>
+</button>
+
+<!-- Modal do item (opções/adicionais) -->
+<div id="modal-item" class="overlay" hidden>
+  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="item-nome">
+    <button class="btn-fechar" data-fechar="modal-item" aria-label="Fechar">✕</button>
+    <div id="item-emoji" class="item-emoji" aria-hidden="true">🍔</div>
+    <h2 id="item-nome"></h2>
+    <p id="item-desc" class="item-desc"></p>
+    <p id="item-preco-base" class="item-preco-base"></p>
+    <div id="item-opcoes"></div>
+    <label class="campo">
+      <span>Observação deste item (opcional)</span>
+      <input id="item-obs" type="text" placeholder="Ex.: capricha na maionese">
+    </label>
+    <div class="folha-rodape">
+      <div class="qtd-controle" aria-label="Quantidade">
+        <button id="item-qtd-menos" aria-label="Diminuir quantidade">−</button>
+        <span id="item-qtd">1</span>
+        <button id="item-qtd-mais" aria-label="Aumentar quantidade">+</button>
+      </div>
+      <button id="btn-add-item" class="btn btn-principal">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Carrinho + checkout -->
+<div id="modal-carrinho" class="overlay" hidden>
+  <div class="folha folha-alta" role="dialog" aria-modal="true" aria-labelledby="carrinho-titulo">
+    <button class="btn-fechar" data-fechar="modal-carrinho" aria-label="Fechar">✕</button>
+
+    <!-- Etapa 1: itens -->
+    <section id="etapa-itens">
+      <h2 id="carrinho-titulo">Seu pedido</h2>
+      <div id="carrinho-itens"></div>
+      <div id="carrinho-vazio" class="vazio" hidden>
+        <p>🛒 Seu carrinho está vazio.</p>
+        <p>Escolha um lanche no cardápio para começar.</p>
+      </div>
+      <div id="carrinho-resumo" class="resumo"></div>
+      <button id="btn-ir-checkout" class="btn btn-principal btn-largo">Finalizar pedido</button>
+      <button class="btn btn-fantasma btn-largo" data-fechar="modal-carrinho">Continuar escolhendo</button>
+    </section>
+
+    <!-- Etapa 2: dados do checkout (só aparecem ao finalizar) -->
+    <section id="etapa-checkout" hidden>
+      <h2>Finalizar pedido</h2>
+      <form id="form-checkout" novalidate>
+        <label class="campo">
+          <span>Seu nome *</span>
+          <input id="ck-nome" type="text" autocomplete="name" placeholder="Ex.: Maria Silva">
+        </label>
+        <label class="campo">
+          <span>Seu WhatsApp *</span>
+          <input id="ck-whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(67) 99999-9999">
+        </label>
+
+        <fieldset class="campo">
+          <legend>Entrega ou retirada? *</legend>
+          <div class="opcoes-linha">
+            <label class="chip-radio"><input type="radio" name="ck-tipo" value="entrega" checked> 🛵 Entrega</label>
+            <label class="chip-radio"><input type="radio" name="ck-tipo" value="retirada"> 🏪 Retirada</label>
+          </div>
+        </fieldset>
+
+        <div id="ck-endereco-bloco">
+          <label class="campo">
+            <span>Endereço de entrega *</span>
+            <input id="ck-endereco" type="text" autocomplete="street-address" placeholder="Rua, número, bairro">
+          </label>
+          <label class="campo">
+            <span>Complemento / referência</span>
+            <input id="ck-complemento" type="text" placeholder="Ex.: casa verde, portão preto">
+          </label>
+        </div>
+        <p id="ck-retirada-info" class="info" hidden></p>
+
+        <fieldset class="campo">
+          <legend>Pagamento *</legend>
+          <div class="opcoes-linha">
+            <label class="chip-radio"><input type="radio" name="ck-pagamento" value="Pix" checked> Pix</label>
+            <label class="chip-radio"><input type="radio" name="ck-pagamento" value="Dinheiro"> Dinheiro</label>
+            <label class="chip-radio"><input type="radio" name="ck-pagamento" value="Cartão na entrega"> Cartão na entrega</label>
+          </div>
+        </fieldset>
+
+        <label id="ck-troco-bloco" class="campo" hidden>
+          <span>Troco para quanto?</span>
+          <input id="ck-troco" type="text" inputmode="decimal" placeholder="Ex.: 100">
+        </label>
+
+        <label class="campo">
+          <span>Observação do pedido (opcional)</span>
+          <textarea id="ck-obs" rows="2" placeholder="Ex.: sem pressa, é para as 20h"></textarea>
+        </label>
+
+        <div id="checkout-resumo" class="resumo"></div>
+        <p id="checkout-erro" class="erro" role="alert" hidden></p>
+        <button type="submit" class="btn btn-principal btn-largo">Revisar e enviar pelo WhatsApp</button>
+        <button type="button" id="btn-voltar-itens" class="btn btn-fantasma btn-largo">Voltar ao carrinho</button>
+      </form>
+    </section>
+
+    <!-- Etapa 3: confirmação (demo) -->
+    <section id="etapa-confirmacao" hidden>
+      <h2>Confira seu pedido</h2>
+      <div class="aviso-demo">
+        ⚠️ <strong>Isto é uma demonstração.</strong> A loja é fictícia e nenhum pedido real
+        será enviado para uma loja de verdade. O botão abaixo abre o WhatsApp para um
+        número de exemplo, só para mostrar como a mensagem chega organizada.
+      </div>
+      <pre id="confirmacao-mensagem" class="mensagem-preview"></pre>
+      <a id="btn-enviar-whatsapp" class="btn btn-whatsapp btn-largo" href="#" target="_blank" rel="noopener">
+        Abrir no WhatsApp (demo)
+      </a>
+      <button type="button" id="btn-voltar-checkout" class="btn btn-fantasma btn-largo">Corrigir dados</button>
+    </section>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
